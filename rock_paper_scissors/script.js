@@ -1,8 +1,9 @@
 
 
-const randomNumber = Math.floor(Math.random()*3)+1;
 
-function getComputerChoice(num){
+
+function getComputerChoice(){
+    const num = Math.floor(Math.random()*3)+1;
     if(num===1){
         return "rock";
     }else if(num===2){
@@ -18,23 +19,21 @@ function getResult(humanChoice,computerChoice){
     }
     else if((humanChoice==="rock" && computerChoice==="paper")||(humanChoice==="paper"&&computerChoice==="scissors")||
     (humanChoice==="scissors"&&computerChoice==="rock")){
-        return "computer wins";
+        return `computer wins, ${computerChoice} beats ${humanChoice}`;
     }
     else{
-        return "human wins";
+        return `user wins, ${humanChoice} beats ${computerChoice}`;
     }
 }
 
-function playRound(){
-    const userChoice = prompt("Enter rock, paper or scissors");
-    const computer = getComputerChoice(randomNumber);
-    console.log(`computer choice: ${computer}`);
-    console.log(`user choice: ${userChoice}`);
-    console.log(getResult(userChoice,computer));
-}
 
-let userScore=0;
-let ComputerScore=0;
-let rounds =0;
 
-playRound();
+const gameButton = document.querySelector(".button-container");
+const roundResult=document.querySelector(".result");
+
+gameButton.addEventListener('click' , (event)=>{
+    if (!event.target.matches(".game-button")) return;
+    const humanChoice=event.target.textContent.toLowerCase();
+    const result = getResult(humanChoice,getComputerChoice());
+    roundResult.textContent=result;
+})
