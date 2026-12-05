@@ -1,0 +1,40 @@
+
+body{
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.sketchpad-container{
+    width: 960px;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.cell{
+    box-sizing: border-box;
+    border:1px solid black;
+    border-radius: 5px;
+}
+
+.painted{
+    background-color: black;
+}
+
+.header-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    margin: 20px;
+}
+
+.reset-button,.size-button{
+    height: 50px;
+    width: 100px;
+    font-weight: bold;
+    font-size: large;
+}
