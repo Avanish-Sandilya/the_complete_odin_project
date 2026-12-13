@@ -1,3 +1,5 @@
+require 'colorize'
+
 class InsufficientFundError<StandardError
 end
 
@@ -77,3 +79,5 @@ new_account.add_interest
 puts new_account.balance
 puts my_account.balance
 puts my_account.total_accounts_created
+
+puts "Go Green".colorize(:green)
