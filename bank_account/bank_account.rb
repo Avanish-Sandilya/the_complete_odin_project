@@ -76,3 +76,4 @@ new_account.deposit(100)
 new_account.add_interest
 puts new_account.balance
 puts my_account.balance
+puts my_account.total_accounts_created
