@@ -2,7 +2,9 @@ require "json"
 
 def load_contacts
   if File.exist?("contacts.json")
-    JSON.parse(File.read("contacts.json"))
+    File.open("contacts.json","r") do |file|
+      JSON.parse(File.read(file))
+    end
   else
     []
   end
@@ -25,6 +27,10 @@ end
 
 def display_contacts
   contacts=load_contacts
+  if contacts.empty?
+    puts "No contacts available"
+    return
+  end
 
   contacts.each {|contact| puts "Name: #{contact["contact_name"]}, Contact: #{contact["contact_number"]}"}
 
