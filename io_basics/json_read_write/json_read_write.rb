@@ -12,8 +12,8 @@ user = {
 # 
 
 File.open("user.json","r") do |file|
-  json_data = File.read(file)
-  user = JSON.parse(json_data,symbolize_names:true)
+  
+  user = JSON.parse(File.read(file),symbolize_names:true)
 end
 
 puts user[:name]
