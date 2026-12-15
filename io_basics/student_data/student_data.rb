@@ -75,4 +75,36 @@ def delete_student_details(id)
 
 end
 
-delete_student_details("26BCS10025")
+data_manipulation=true
+
+while data_manipulation
+  puts "Choose action:\n1 for adding student\n2 for display all students\n3 for searching a student\n4 for deleting student details\ne to exit"
+  choice = gets.chomp
+
+  case choice
+  when "1"
+    puts "Enter student id"
+    id = gets.chomp
+    puts "Enter name"
+    name = gets.chomp
+    puts "Enter CGPA"
+    cgpa = gets.chomp.to_f
+    add_student(id,name,cgpa)
+  when "2"
+    display_students
+  when "3"
+    puts "Enter ID"
+    search_id = gets.chomp
+    search_student(search_id)
+  when "4"
+    puts "Enter ID"
+    delete_id = gets.chomp
+    delete_student_details(delete_id)
+
+  when "e"
+    data_manipulation=false
+  end
+
+
+
+end
