@@ -3,7 +3,7 @@ require "json"
 def load_contacts
   if File.exist?("contacts.json")
     File.open("contacts.json","r") do |file|
-      JSON.parse(File.read(file))
+      JSON.parse(file.read)
     end
   else
     []
