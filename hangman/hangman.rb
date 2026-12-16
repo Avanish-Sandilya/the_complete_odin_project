@@ -1,6 +1,6 @@
 require 'json'
 
-SAVED_FILE = 'saved_game.json'
+SAVED_FILE = 'saved_game.json'.freeze
 
 WORDS = %w[
   elephant giraffe kangaroo penguin dolphin
@@ -92,3 +92,6 @@ while guess_array.include?('_')
   break
 
 end
+
+game_finished = lives.zero? || !guess_array.include?('_')
+File.delete(SAVED_FILE) if game_finished && File.exist?(SAVED_FILE)
