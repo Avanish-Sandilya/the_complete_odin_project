@@ -45,6 +45,11 @@ DIAGONAL_UP_LEFT = [
   end
   end
 
+  def board_full?(board)
+    cells=board.flatten
+    cells.none?{|cell| cell==" "}
+  end
+
   private_class_method :horizontal_win_check, :vertical_win_check, :diagonal_win_check
 
 end
