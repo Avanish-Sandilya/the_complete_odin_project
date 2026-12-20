@@ -27,4 +27,9 @@ class Game
     player_choice
   end
 
+  def validate_move_place_piece(choice)
+    board.drop_piece(choice,current_player.symbol)
+  end
+
+
 end
