@@ -26,25 +26,23 @@ def merge_sort(array)
 
 end
 
-def binary_search(sorted_arr,target)
-  low=0
-  high=sorted_arr.length-1
+def binary_search(arr,target)
+  high = arr.length-1
+  low = 0
 
   while low<=high
     mid = (low+high)/2
-
-    if sorted_arr[mid]==target
-      return "Element found at index #{mid}"
-    elsif sorted_arr[mid]<target
-      low = mid+1
+    if target==arr[mid]
+      return mid
+    elsif target<arr[mid]
+      high=mid-1
     else
-      high = mid-1
+      low=mid+1
     end
-
   end
-  "Element not found"
+  return nil
 end
 
 sorted_arr=merge_sort([2,1,5,4,8,6])
-puts sorted_arr
+#puts sorted_arr
 puts binary_search(sorted_arr,5)
