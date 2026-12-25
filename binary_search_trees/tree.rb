@@ -139,6 +139,10 @@ class BinarySearchTree
     @root = build_tree(sol_arr)
   end
 
+  def balanced?
+    balanced_recursive?(@root)
+  end
+
   private
 
   def height_recursive(node)
@@ -201,5 +205,16 @@ class BinarySearchTree
 
     end
     nil
+  end
+
+  def balanced_recursive?(node)
+    return true if node.nil?
+
+    left_height = height_recursive(node.left)
+    right_height = height_recursive(node.right)
+
+    return false if (left_height - right_height).abs > 1
+
+    balanced_recursive?(node.left) && balanced_recursive?(node.right)
   end
 end
