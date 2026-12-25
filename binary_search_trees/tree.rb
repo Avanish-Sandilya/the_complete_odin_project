@@ -134,6 +134,11 @@ class BinarySearchTree
     nil
   end
 
+  def rebalance
+    sol_arr = return_array(@root)
+    @root = build_tree(sol_arr)
+  end
+
   private
 
   def height_recursive(node)
