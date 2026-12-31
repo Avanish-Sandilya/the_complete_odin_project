@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee table</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Employee directory</h1>
+
+    <table>
+        <caption>List of Employees on payroll</caption>
+        <thead>
+    <tr>
+        <th rowspan="2" scope="col">Department</th>
+        <th colspan="2" scope="colgroup">Employee Information</th>
+        <th rowspan="2" scope="col">Salary</th>
+    </tr>
+    <tr>
+        <th scope="col">Employee</th>
+        <th scope="col">Role</th>
+    </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th rowspan="2">Engineering</th>
+                <td>Alice</td>
+                <td>Developer</td>
+                <td>Rs 60000</td>
+            </tr>
+            <tr>
+                <td>Bob</td>
+                <td>Tester</td>
+                <td>Rs 45000</td>
+            </tr>
+            <tr>
+                <th rowspan="2">Sales</th>
+                <td>Charlie</td>
+                <td>Manager</td>
+                <td>Rs 55000</td>
+            </tr>
+            <tr>
+                <td>David</td>
+                <td>Executive</td>
+                <td>Rs 35000</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="3">Total</th>
+                <td>Rs 195000</td>
+            </tr>
+        </tfoot>
+    </table>
+
+</body>
+</html>
